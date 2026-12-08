@@ -1,6 +1,6 @@
 /* Sistema de Agendamento – Escola Emília Cabral */
 // Só cria a conexão se o Supabase carregou e o config.js foi preenchido
-const cfgOk = typeof supabase!=="undefined" && typeof CONFIG!=="undefined" && /^https:\/\/.+\.supabase\.co/.test(CONFIG.SUPABASE_URL||"") && !String(CONFIG.SUPABASE_ANON_KEY||"").includes("COLE_AQUI");
+const cfgOk = typeof supabase!=="undefined" && typeof CONFIG!=="undefined" && /^https:\/\/.+\.supabase\.co/.test(CONFIG.SUPABASE_URL||"") && !String(CONFIG.SUPABASE_ANON_KEY||"").includes("https://uhioxzbpbxcuowpshubb.supabase.co/rest/v1");
 const sb = cfgOk ? supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY) : null;
 const CLASSES = {"6º Ano":["Regular","Integral"],"7º Ano":["Regular","Integral"],"8º Ano":["Regular","Integral"],"9º Ano":["Regular","Integral"],
   "1º Ano":["Técnico","Regular"],"2º Ano":["Técnico","Regular"],"3º Ano":["Técnico","Regular"]};
