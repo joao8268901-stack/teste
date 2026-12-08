@@ -125,5 +125,273 @@
 <div id="toast"></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
+  :root{--navy:#0b2447;--navy2:#13356b;--blue:#1d6fd6;--blue-soft:#e8f1fc;--green:#16a36a;--green-soft:#e3f6ee;--red:#d64545;--amber:#c98a0b;--bg:#f3f6fb;--card:#fff;--text:#14213d;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+[hidden]{display:none!important}
+i[data-lucide],svg.lucide{width:18px;height:18px;flex:none}
+#login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),var(--blue));padding:20px}
+.login-box{background:#fff;padding:36px;border-radius:14px;width:100%;max-width:380px;display:grid;gap:12px;text-align:center}
+.login-box>i,.login-box>svg{width:42px;height:42px;color:var(--green);margin:0 auto}
+.login-box p{color:var(--muted)}.login-box small{color:var(--red);min-height:1em}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#app{display:flex;min-height:100vh}
+#side{width:250px;background:var(--navy);color:#cfe0f7;padding:18px 12px;position:sticky;top:0;height:100vh;flex:none;transition:transform .25s}
+.brand{display:flex;gap:10px;align-items:center;padding:6px 10px 20px;color:#fff;font-weight:600}
+.brand svg{color:#3ddc97;width:28px;height:28px}.brand small{display:block;font-weight:400;font-size:12px;color:#9fb8dc}
+nav{display:grid;gap:4px}
+nav button{display:flex;gap:12px;align-items:center;padding:11px 12px;border:0;background:none;color:inherit;border-radius:8px;font:inherit;cursor:pointer;text-align:left;transition:background .2s}
+nav button:hover{background:var(--navy2)}nav button.on{background:var(--blue);color:#fff;box-shadow:inset 3px 0 0 #3ddc97}
+main{flex:1;padding:22px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}.top h2{flex:1;font-size:22px}.top .icon{display:none}
+.clock{text-align:right;line-height:1.2}.clock b{font-size:22px;color:var(--navy)}.clock span{display:block;font-size:12px;color:var(--muted);text-transform:capitalize}
+section{display:none}section.on{display:block}
+.panel{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(11,36,71,.08);margin-bottom:18px;overflow:hidden}
+.panel h3{font-size:16px;margin-bottom:12px;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:18px}
+.card{background:var(--card);border-radius:12px;padding:18px;border-left:4px solid var(--blue);box-shadow:0 1px 3px rgba(11,36,71,.08)}
+.card.g{border-color:var(--green)}.card b{display:block;font-size:30px;color:var(--navy)}.card span{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--navy2)}label.inline{display:flex;align-items:center;gap:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}.between{justify-content:space-between}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 16px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:filter .2s,transform .1s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}.btn.ghost{background:var(--blue-soft);color:var(--blue)}.btn.danger{background:#fde8e8;color:var(--red)}
+.icon{border:0;background:none;padding:6px;border-radius:6px;cursor:pointer;color:var(--navy2);display:inline-flex}.icon:hover{background:var(--blue-soft)}
+.seg{display:flex;background:var(--bg);border-radius:8px;padding:3px}.seg button{border:0;background:none;padding:7px 14px;border-radius:6px;cursor:pointer;font:inherit}.seg button.on{background:var(--navy);color:#fff}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-weight:600;font-size:12px}
+tr:hover td{background:#f8fbff}
+.b{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}.b.confirmado{background:var(--green-soft);color:var(--green)}.b.concluido{background:var(--blue-soft);color:var(--blue)}.b.cancelado{background:#fde8e8;color:var(--red)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.empty{color:var(--muted);padding:14px 0}
+.item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.item .t{background:var(--blue-soft);color:var(--blue);border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.item small{color:var(--muted);display:block}
+.free{background:var(--green-soft);color:var(--green);border-radius:8px;padding:6px 10px;margin:4px 4px 0 0;display:inline-block;font-weight:600;font-size:13px}
+.day-h{font-weight:700;color:var(--navy);margin:14px 0 4px;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .h{font-size:12px;color:var(--muted);font-weight:600}
+.cal button,.cal div.d{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:44px;font:inherit;padding:4px}
+.cal button{cursor:pointer}.cal button:hover{border-color:var(--blue)}.cal .now{background:var(--navy);color:#fff}.cal .has{box-shadow:inset 0 -3px 0 var(--green)}.cal small{display:block;color:var(--green);font-weight:700;font-size:11px}.cal .now small{color:#3ddc97}
+.chart{position:relative;height:300px}
+.modal-box{background:#fff;border-radius:14px;padding:24px;max-width:480px;width:100%;position:relative;animation:pop .2s}
+#modal{position:fixed;inset:0;background:rgba(11,36,71,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.close{position:absolute;right:10px;top:10px}.modal-box dl{display:grid;grid-template-columns:130px 1fr;gap:8px;margin-top:12px}.modal-box dt{color:var(--muted)}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+#toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:60;max-width:90vw}
+#toast.show{opacity:1;transform:none}#toast.err{background:var(--red)}
+#shade{display:none}
+@media(max-width:900px){#side{position:fixed;z-index:40;transform:translateX(-100%)}body.menu #side{transform:none}body.menu #shade{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30}.top .icon{display:inline-flex}main{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  /* Sistema de Agendamento – Escola Emília Cabral */
+const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+const CLASSES = {"6º Ano":["Regular","Integral"],"7º Ano":["Regular","Integral"],"8º Ano":["Regular","Integral"],"9º Ano":["Regular","Integral"],
+  "1º Ano":["Técnico","Regular"],"2º Ano":["Técnico","Regular"],"3º Ano":["Técnico","Regular"]};
+const ALL_CLASSES = Object.entries(CLASSES).flatMap(([a,t])=>t.map(x=>`${a} ${x}`));
+const MONTHS=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const WD=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const TITLES={dashboard:"Dashboard",new:"Novo Agendamento",agenda:"Agenda Geral",teachers:"Professores",classes:"Turmas",stats:"Estatísticas",history:"Histórico",settings:"Configurações"};
+const DAY_START=7*60, DAY_END=22*60; // janela considerada para "horários livres"
+let user=null, isAdmin=false, data=[], editId=null, charts={}, ag={mode:"dia",d:new Date()}, current="dashboard";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const pd=s=>new Date(s+"T00:00:00"), fdate=s=>pd(s).toLocaleDateString("pt-BR"), hm=t=>t.slice(0,5);
+const mins=t=>{const [h,m]=t.split(":");return +h*60+ +m}, hhmm=m=>`${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stOf=b=>b.status==="cancelado"?"cancelado":(b.date<iso(new Date())?"concluído":"confirmado");
+const active=()=>data.filter(b=>b.status!=="cancelado");
+const canEdit=b=>isAdmin||b.created_by===user?.id;
+const icons=()=>lucide.createIcons();
+function toast(m,err){const t=$("#toast");t.textContent=m;t.className="show"+(err?" err":"");clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3500)}
+function toggleMenu(){document.body.classList.toggle("menu")}
+
+/* ---------- Autenticação ---------- */
+$("#login-form").onsubmit=async e=>{e.preventDefault();$("#login-msg").textContent="";
+  const f=e.target,{error}=await sb.auth.signInWithPassword({email:f.email.value,password:f.senha.value});
+  if(error)$("#login-msg").textContent="E-mail ou senha incorretos."};
+async function logout(){await sb.auth.signOut()}
+sb.auth.onAuthStateChange((_ev,session)=>{setTimeout(()=>session?start(session.user):stop(),0)});
+function stop(){user=null;$("#app").hidden=true;$("#login").hidden=false}
+async function start(u){user=u;
+  const {data:a}=await sb.from("admins").select("user_id").eq("user_id",u.id);isAdmin=!!(a&&a.length);
+  $("#login").hidden=true;$("#app").hidden=false;
+  $("#who").textContent=`${u.email} · ${isAdmin?"Administrador":"Usuário"}`;
+  await load();show(current);
+  sb.channel("bk").on("postgres_changes",{event:"*",schema:"public",table:"bookings"},load).subscribe()}
+async function load(){const {data:d,error}=await sb.from("bookings").select("*").order("date").order("start_time");
+  if(error)return toast("Erro ao carregar: "+error.message,1);data=d;render()}
+
+/* ---------- Navegação ---------- */
+function show(v){current=v;document.body.classList.remove("menu");
+  $$("section").forEach(s=>s.classList.toggle("on",s.id==="v-"+v||(v==="agenda"&&s.id==="v-manage")));
+  $$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  $("#page-title").textContent=TITLES[v];render();icons();scrollTo(0,0)}
+$$("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="new"&&!editId)resetForm();show(b.dataset.v)});
+function render(){if(!user)return;({dashboard,new:availability,agenda:()=>{agenda();manage()},teachers,classes,stats,history:hist,settings(){}})[current]();
+  $("#teacher-list").innerHTML=[...new Set(data.map(b=>b.teacher))].map(t=>`<option value="${esc(t)}">`).join("");icons()}
+
+/* ---------- Relógio ---------- */
+setInterval(()=>{const n=new Date();$("#clock").textContent=n.toLocaleTimeString("pt-BR");
+  $("#today").textContent=n.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})},1000);
+
+/* ---------- Componentes ---------- */
+const badge=b=>{const s=stOf(b);return `<span class="b ${s.replace("í","i")}">${s}</span>`};
+function table(list,actions=true){if(!list.length)return `<p class="empty">Nenhum agendamento encontrado.</p>`;
+  return `<div class="table-wrap"><table><thead><tr><th>Professor</th><th>Turma</th><th>Disciplina</th><th>Data</th><th>Horário</th><th>Status</th>${actions?"<th>Ações</th>":""}</tr></thead><tbody>`+
+  list.map(b=>`<tr><td>${esc(b.teacher)}</td><td>${esc(b.class_name)}</td><td>${esc(b.subject)}</td><td>${fdate(b.date)}</td><td>${hm(b.start_time)}–${hm(b.end_time)}</td><td>${badge(b)}</td>`+
+  (actions?`<td><button class="icon" title="Detalhes" onclick="details('${b.id}')"><i data-lucide="eye"></i></button>`+
+  (canEdit(b)?`<button class="icon" title="Editar" onclick="edit('${b.id}')"><i data-lucide="pencil"></i></button>`+
+  (b.status!=="cancelado"?`<button class="icon" title="Cancelar" onclick="cancelB('${b.id}')"><i data-lucide="ban"></i></button>`:"")+
+  `<button class="icon" title="Excluir" onclick="del('${b.id}')"><i data-lucide="trash-2"></i></button>`:"")+`</td>`:"")+`</tr>`).join("")+`</tbody></table></div>`}
+const items=l=>l.length?l.map(b=>`<div class="item"><span class="t">${fdate(b.date).slice(0,5)}<br>${hm(b.start_time)}</span><div><b>${esc(b.teacher)}</b> · ${esc(b.class_name)}<small>${esc(b.subject)} · até ${hm(b.end_time)}</small></div></div>`).join(""):`<p class="empty">Nada por aqui ainda.</p>`;
+function freeWindows(date,skip){let cur=DAY_START,out=[];
+  active().filter(b=>b.date===date&&b.id!==skip).sort((a,b)=>mins(a.start_time)-mins(b.start_time)).forEach(b=>{
+    if(mins(b.start_time)>cur)out.push([cur,mins(b.start_time)]);cur=Math.max(cur,mins(b.end_time))});
+  if(cur<DAY_END)out.push([cur,DAY_END]);return out}
+function calGrid(y,m,click){const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=iso(new Date());
+  let h=`<div class="cal">`+["D","S","T","Q","Q","S","S"].map(x=>`<div class="h">${x}</div>`).join("")+"<div></div>".repeat(first);
+  for(let d=1;d<=n;d++){const s=iso(new Date(y,m,d)),c=active().filter(b=>b.date===s).length,cls=(s===td?"now ":"")+(c?"has":"");
+    h+=click?`<button class="${cls}" onclick="goDay('${s}')">${d}${c?`<small>${c}</small>`:""}</button>`:`<div class="d ${cls}">${d}${c?`<small>${c}</small>`:""}</div>`}
+  return h+"</div>"}
+function goDay(s){ag.mode="dia";ag.d=pd(s);show("agenda")}
+
+/* ---------- Dashboard ---------- */
+function dashboard(){const now=new Date(),ym=iso(now).slice(0,7),td=iso(now),mo=active().filter(b=>b.date.startsWith(ym));
+  const kp=[["Agendamentos no mês",mo.length,""],["Professores que agendaram",new Set(mo.map(b=>b.teacher.toLowerCase())).size,""],
+    ["Janelas livres hoje",freeWindows(td).length,"g"],["Reservas confirmadas (a partir de hoje)",active().filter(b=>b.date>=td).length,"g"]];
+  $("#kpis").innerHTML=kp.map(k=>`<div class="card ${k[2]}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("");
+  $("#mini-cal").innerHTML=`<p style="margin-bottom:8px"><b>${MONTHS[now.getMonth()]} ${now.getFullYear()}</b></p>`+calGrid(now.getFullYear(),now.getMonth(),false);
+  $("#next").innerHTML=items(active().filter(b=>b.date>=td).slice(0,5));
+  $("#recent").innerHTML=items(active().filter(b=>b.date<td).slice(-6).reverse())}
+
+/* ---------- Formulário ---------- */
+$("#class-select").innerHTML=`<option value="">Selecione…</option>`+Object.entries(CLASSES).map(([a,t])=>`<optgroup label="${a}">${t.map(x=>`<option>${a} ${x}</option>`).join("")}</optgroup>`).join("");
+$("#f-class").innerHTML=`<option value="">Todas as turmas</option>`+ALL_CLASSES.map(c=>`<option>${c}</option>`).join("");
+function resetForm(){editId=null;$("#form").reset();$("#form-title").textContent="Novo agendamento";availability()}
+function conflict(b){return active().find(o=>o.id!==editId&&o.date===b.date&&mins(o.start_time)<mins(b.end_time)&&mins(o.end_time)>mins(b.start_time))}
+function availability(){const d=$("#form").date.value,box=$("#avail");if(!d)return;
+  const res=active().filter(b=>b.date===d&&b.id!==editId).sort((a,b)=>mins(a.start_time)-mins(b.start_time)),fw=freeWindows(d,editId);
+  box.innerHTML=`<p><b>${fdate(d)}</b></p><div class="day-h">Reservados</div>`+(res.length?items(res):`<p class="empty">Nenhuma reserva neste dia.</p>`)+
+    `<div class="day-h">Livres (${hhmm(DAY_START)}–${hhmm(DAY_END)})</div>`+(fw.length?fw.map(w=>`<span class="free">${hhmm(w[0])} – ${hhmm(w[1])}</span>`).join(""):`<p class="empty">Dia lotado.</p>`);icons()}
+$("#form").date.onchange=availability;
+$("#form").onsubmit=async e=>{e.preventDefault();const f=e.target;
+  const b={teacher:f.teacher.value.trim(),class_name:f.class_name.value,date:f.date.value,start_time:f.start.value,end_time:f.end.value,lessons:+f.lessons.value,subject:f.subject.value.trim(),purpose:f.purpose.value.trim(),notes:f.notes.value.trim()||null};
+  if(mins(b.end_time)<=mins(b.start_time))return toast("O término deve ser depois do início.",1);
+  const c=conflict(b);if(c)return toast(`Conflito: ${c.teacher} (${c.class_name}) já reservou ${hm(c.start_time)}–${hm(c.end_time)}.`,1);
+  const {error}=await(editId?sb.from("bookings").update(b).eq("id",editId):sb.from("bookings").insert(b));
+  if(error)return toast(error.code==="23P01"?"Conflito: já existe reserva nesse horário.":"Erro: "+error.message,1);
+  toast(editId?"Agendamento atualizado.":"Agendamento salvo.");resetForm();await load();show("agenda")};
+function edit(id){const b=data.find(x=>x.id===id),f=$("#form");editId=id;
+  Object.assign(f,{});f.teacher.value=b.teacher;f.class_name.value=b.class_name;f.date.value=b.date;f.subject.value=b.subject;
+  f.start.value=hm(b.start_time);f.end.value=hm(b.end_time);f.lessons.value=b.lessons;f.purpose.value=b.purpose;f.notes.value=b.notes||"";
+  $("#form-title").textContent="Editar agendamento";closeModal();show("new");availability()}
+async function cancelB(id){if(!confirm("Cancelar este agendamento? O horário ficará livre."))return;
+  const {error}=await sb.from("bookings").update({status:"cancelado"}).eq("id",id);error?toast(error.message,1):toast("Agendamento cancelado.");load()}
+async function del(id){if(!confirm("Excluir definitivamente este agendamento?"))return;
+  const {error}=await sb.from("bookings").delete().eq("id",id);error?toast(error.message,1):toast("Agendamento excluído.");load()}
+function details(id){const b=data.find(x=>x.id===id);
+  $("#modal-body").innerHTML=`<h3>Detalhes da reserva</h3><dl><dt>Professor</dt><dd>${esc(b.teacher)}</dd><dt>Turma</dt><dd>${esc(b.class_name)}</dd><dt>Disciplina</dt><dd>${esc(b.subject)}</dd><dt>Data</dt><dd>${fdate(b.date)}</dd><dt>Horário</dt><dd>${hm(b.start_time)}–${hm(b.end_time)}</dd><dt>Aulas</dt><dd>${b.lessons}</dd><dt>Finalidade</dt><dd>${esc(b.purpose)}</dd><dt>Observações</dt><dd>${esc(b.notes)||"—"}</dd><dt>Status</dt><dd>${badge(b)}</dd></dl>`;
+  $("#modal").hidden=false}
+function closeModal(){$("#modal").hidden=true}
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+
+/* ---------- Agenda (dia/semana/mês) + gerenciamento ---------- */
+$$(".seg button").forEach(b=>b.onclick=()=>{ag.mode=b.dataset.m;agenda()});
+function agNav(n){const d=ag.d;ag.mode==="dia"?d.setDate(d.getDate()+n):ag.mode==="semana"?d.setDate(d.getDate()+7*n):d.setMonth(d.getMonth()+n,1);agenda()}
+function dayBlock(s){const l=active().filter(b=>b.date===s),fw=freeWindows(s);
+  return `<div class="day-h">${pd(s).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</div>`+items(l)+(fw.length?fw.map(w=>`<span class="free">livre ${hhmm(w[0])}–${hhmm(w[1])}</span>`).join(""):"")}
+function agenda(){const {mode,d}=ag;$$(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));let t,h;
+  if(mode==="dia"){t=d.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});h=dayBlock(iso(d))}
+  else if(mode==="semana"){const s=new Date(d);s.setDate(d.getDate()-((d.getDay()+6)%7));const ds=[...Array(6)].map((_,i)=>{const x=new Date(s);x.setDate(s.getDate()+i);return iso(x)});
+    t=`${fdate(ds[0])} a ${fdate(ds[5])}`;h=ds.map(dayBlock).join("")}
+  else{t=`${MONTHS[d.getMonth()]} ${d.getFullYear()}`;h=calGrid(d.getFullYear(),d.getMonth(),true)}
+  $("#ag-title").textContent=t;$("#ag-body").innerHTML=h;icons()}
+["#f-teacher","#f-class","#f-date","#f-month","#f-status"].forEach(s=>$(s).oninput=manage);
+function clearFilters(){["#f-teacher","#f-class","#f-date","#f-month","#f-status"].forEach(s=>$(s).value="");manage()}
+function manage(){const t=$("#f-teacher").value.toLowerCase(),c=$("#f-class").value,d=$("#f-date").value,m=$("#f-month").value,s=$("#f-status").value;
+  $("#manage-body").innerHTML=table(data.filter(b=>(!t||b.teacher.toLowerCase().includes(t))&&(!c||b.class_name===c)&&(!d||b.date===d)&&(!m||b.date.startsWith(m))&&(!s||stOf(b)===s)).slice().reverse());icons()}
+
+/* ---------- Professores / Turmas / Histórico ---------- */
+function countBy(list,key){const m=new Map();list.forEach(b=>{const k=key(b),e=m.get(k.toLowerCase())||{name:k,n:0,last:""};e.n++;if(b.date>e.last)e.last=b.date;m.set(k.toLowerCase(),e)});return [...m.values()].sort((a,b)=>b.n-a.n)}
+function teachers(){const r=countBy(active(),b=>b.teacher);
+  $("#teachers-body").innerHTML=r.length?`<div class="table-wrap"><table><thead><tr><th>Professor</th><th>Agendamentos</th><th>Último uso</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.n}</td><td>${fdate(x.last)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Os professores aparecem aqui assim que fizerem o primeiro agendamento.</p>`}
+function classes(){const r=Object.fromEntries(countBy(active(),b=>b.class_name).map(x=>[x.name.toLowerCase(),x]));
+  $("#classes-body").innerHTML=ALL_CLASSES.map(c=>{const x=r[c.toLowerCase()];return `<div class="card ${c.includes("Técnico")?"g":""}"><b>${x?x.n:0}</b><span>${c}${x?` · último uso ${fdate(x.last)}`:""}</span></div>`}).join("")}
+$("#h-q").oninput=hist;
+function hist(){const q=$("#h-q").value.toLowerCase(),td=iso(new Date());
+  $("#history-body").innerHTML=table(data.filter(b=>(b.date<td||b.status==="cancelado")&&[b.teacher,b.class_name,b.subject].join(" ").toLowerCase().includes(q)).slice().reverse(),false);icons()}
+
+/* ---------- Estatísticas (Chart.js, dados reais) ---------- */
+function chart(id,type,labels,vals,label,opts={}){charts[id]?.destroy();
+  charts[id]=new Chart($("#"+id),{type,data:{labels,datasets:[{label,data:vals,backgroundColor:["#1d6fd6","#16a36a","#0b2447","#5aa0ee","#3ddc97","#13356b"],borderRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:opts.h?"y":"x",plugins:{legend:{display:type==="doughnut"}},scales:type==="doughnut"?{}:{[opts.h?"x":"y"]:{beginAtZero:true,ticks:{precision:0}}}}})}
+$("#stat-month").value=iso(new Date()).slice(0,7);$("#stat-month").oninput=stats;
+function stats(){const a=active(),m=$("#stat-month").value;
+  const rk=countBy(a.filter(b=>b.date.startsWith(m)),b=>b.teacher); // ranking considera TODOS os agendamentos, de qualquer turma
+  chart("c-rank","bar",rk.map(x=>x.name),rk.map(x=>x.n),"Agendamentos",{h:1});
+  const cl=countBy(a,b=>b.class_name);chart("c-class","bar",cl.map(x=>x.name),cl.map(x=>x.n),"Agendamentos",{h:1});
+  const ty=["Regular","Integral","Técnico"];chart("c-type","doughnut",ty,ty.map(t=>a.filter(b=>b.class_name.endsWith(t)).length),"Agendamentos");
+  const y=new Date().getFullYear();chart("c-month","bar",MONTHS.map(x=>x.slice(0,3)),MONTHS.map((_,i)=>a.filter(b=>b.date.startsWith(`${y}-${String(i+1).padStart(2,"0")}`)).length),"Agendamentos");
+  chart("c-week","bar",WD,WD.map((_,i)=>a.filter(b=>pd(b.date).getDay()===i).length),"Agendamentos")}
+
+/* ---------- Configurações ---------- */
+function exportCSV(){const h=["Professor","Turma","Disciplina","Data","Início","Fim","Aulas","Finalidade","Observações","Status"];
+  const rows=data.map(b=>[b.teacher,b.class_name,b.subject,b.date,hm(b.start_time),hm(b.end_time),b.lessons,b.purpose,b.notes||"",stOf(b)]);
+  const csv=[h,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="agendamentos.csv";a.click()}
+
+icons();
+    // Configuração pública do Supabase (a chave "anon" é feita para ser pública;
+// a segurança vem das regras RLS do arquivo supabase-setup.sql).
+// NUNCA coloque aqui a chave "service_role".
+const CONFIG = {
+  SUPABASE_URL: "COLE_AQUI_A_PROJECT_URL",
+  SUPABASE_ANON_KEY: "COLE_AQUI_A_ANON_PUBLIC_KEY"
+};
+    -- Execute no Supabase: SQL Editor > New query > Run
+create extension if not exists btree_gist;
+
+create table public.admins (user_id uuid primary key references auth.users on delete cascade);
+
+create table public.bookings (
+  id uuid primary key default gen_random_uuid(),
+  teacher text not null check (char_length(teacher) between 2 and 120),
+  class_name text not null,
+  subject text not null,
+  date date not null,
+  start_time time not null,
+  end_time time not null,
+  lessons int not null default 1 check (lessons between 1 and 12),
+  purpose text not null,
+  notes text,
+  status text not null default 'confirmado' check (status in ('confirmado','cancelado')),
+  created_by uuid not null default auth.uid() references auth.users,
+  created_at timestamptz not null default now(),
+  slot tsrange generated always as (tsrange(date + start_time, date + end_time)) stored,
+  check (end_time > start_time),
+  -- impede dois agendamentos ativos no mesmo horário (a sala é única)
+  constraint no_overlap exclude using gist (slot with &&) where (status <> 'cancelado')
+);
+
+alter table public.bookings enable row level security;
+alter table public.admins enable row level security;
+
+create or replace function public.is_admin() returns boolean
+language sql security definer stable set search_path = public
+as $$ select exists (select 1 from public.admins where user_id = auth.uid()) $$;
+
+create policy "admin le o proprio registro" on public.admins for select to authenticated using (user_id = auth.uid());
+create policy "ler agendamentos" on public.bookings for select to authenticated using (true);
+create policy "criar agendamentos" on public.bookings for insert to authenticated with check (created_by = auth.uid());
+create policy "editar proprio ou admin" on public.bookings for update to authenticated
+  using (created_by = auth.uid() or public.is_admin()) with check (created_by = auth.uid() or public.is_admin());
+create policy "excluir proprio ou admin" on public.bookings for delete to authenticated
+  using (created_by = auth.uid() or public.is_admin());
+
+-- Atualização em tempo real entre usuários
+alter publication supabase_realtime add table public.bookings;
+
+-- Depois de criar seu usuário, torne-o administrador (troque o e-mail):
+-- insert into public.admins select id from auth.users where email = 'seu@email.com';
 </body>
 </html>
