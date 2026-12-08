@@ -1,5 +1,7 @@
 /* Sistema de Agendamento – Escola Emília Cabral */
-const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+// Só cria a conexão se o Supabase carregou e o config.js foi preenchido
+const cfgOk = typeof supabase!=="undefined" && typeof CONFIG!=="undefined" && /^https:\/\/.+\.supabase\.co/.test(CONFIG.SUPABASE_URL||"") && !String(CONFIG.SUPABASE_ANON_KEY||"").includes("COLE_AQUI");
+const sb = cfgOk ? supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY) : null;
 const CLASSES = {"6º Ano":["Regular","Integral"],"7º Ano":["Regular","Integral"],"8º Ano":["Regular","Integral"],"9º Ano":["Regular","Integral"],
   "1º Ano":["Técnico","Regular"],"2º Ano":["Técnico","Regular"],"3º Ano":["Técnico","Regular"]};
 const ALL_CLASSES = Object.entries(CLASSES).flatMap(([a,t])=>t.map(x=>`${a} ${x}`));
@@ -16,23 +18,34 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const stOf=b=>b.status==="cancelado"?"cancelado":(b.date<iso(new Date())?"concluído":"confirmado");
 const active=()=>data.filter(b=>b.status!=="cancelado");
 const canEdit=b=>isAdmin||b.created_by===user?.id;
-const icons=()=>lucide.createIcons();
+const icons=()=>{try{lucide.createIcons()}catch(e){}};
 function toast(m,err){const t=$("#toast");t.textContent=m;t.className="show"+(err?" err":"");clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",3500)}
 function toggleMenu(){document.body.classList.toggle("menu")}
 
 /* ---------- Autenticação ---------- */
-$("#login-form").onsubmit=async e=>{e.preventDefault();$("#login-msg").textContent="";
-  const f=e.target,{error}=await sb.auth.signInWithPassword({email:f.email.value,password:f.senha.value});
-  if(error)$("#login-msg").textContent="E-mail ou senha incorretos."};
-async function logout(){await sb.auth.signOut()}
-sb.auth.onAuthStateChange((_ev,session)=>{setTimeout(()=>session?start(session.user):stop(),0)});
-function stop(){user=null;$("#app").hidden=true;$("#login").hidden=false}
-async function start(u){user=u;
-  const {data:a}=await sb.from("admins").select("user_id").eq("user_id",u.id);isAdmin=!!(a&&a.length);
-  $("#login").hidden=true;$("#app").hidden=false;
-  $("#who").textContent=`${u.email} · ${isAdmin?"Administrador":"Usuário"}`;
-  await load();show(current);
-  sb.channel("bk").on("postgres_changes",{event:"*",schema:"public",table:"bookings"},load).subscribe()}
+let started=false;
+$("#login-form").onsubmit=async e=>{e.preventDefault();
+  const f=e.target,msg=$("#login-msg"),btn=f.querySelector("button");msg.textContent="";
+  if(!cfgOk){msg.textContent="Configuração incompleta: confira o config.js (URL e chave do Supabase).";return}
+  btn.disabled=true;btn.textContent="Entrando…";
+  try{
+    const {data:r,error}=await sb.auth.signInWithPassword({email:f.email.value.trim(),password:f.senha.value});
+    if(error)msg.textContent=/confirm/i.test(error.message)?"E-mail ainda não confirmado no Supabase.":/invalid/i.test(error.message)?"E-mail ou senha incorretos.":"Erro: "+error.message;
+    else await start(r.user); // abre o sistema direto após o login
+  }catch(err){msg.textContent="Falha de conexão: "+err.message}
+  btn.disabled=false;btn.textContent="Entrar"};
+async function logout(){await sb.auth.signOut();stop()}
+if(sb){sb.auth.onAuthStateChange((_ev,session)=>{setTimeout(()=>session?start(session.user):stop(),0)})}
+function stop(){started=false;user=null;$("#app").hidden=true;$("#login").hidden=false}
+async function start(u){
+  if(started)return;started=true;user=u;
+  $("#login").hidden=true;$("#app").hidden=false; // mostra o sistema primeiro
+  try{
+    const {data:a}=await sb.from("admins").select("user_id").eq("user_id",u.id);isAdmin=!!(a&&a.length);
+    $("#who").textContent=`${u.email} · ${isAdmin?"Administrador":"Usuário"}`;
+    await load();show(current);
+    sb.channel("bk").on("postgres_changes",{event:"*",schema:"public",table:"bookings"},load).subscribe();
+  }catch(err){console.error(err);toast("Erro ao abrir o sistema: "+err.message,1)}}
 async function load(){const {data:d,error}=await sb.from("bookings").select("*").order("date").order("start_time");
   if(error)return toast("Erro ao carregar: "+error.message,1);data=d;render()}
 
