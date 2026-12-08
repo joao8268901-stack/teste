@@ -24,9 +24,18 @@ function toggleMenu(){document.body.classList.toggle("menu")}
 
 /* ---------- Autenticação ---------- */
 let started=false;
+// Diz exatamente o que está errado na configuração
+function diagConfig(){
+  if(typeof supabase==="undefined")return "Erro 1: a biblioteca do Supabase não carregou (internet/rede da escola bloqueando cdn.jsdelivr.net). Tente outra rede ou o celular.";
+  if(typeof CONFIG==="undefined")return "Erro 2: o arquivo config.js não foi encontrado no GitHub (confira o nome e se está na raiz).";
+  const u=String(CONFIG.SUPABASE_URL||""),k=String(CONFIG.SUPABASE_ANON_KEY||"");
+  if(u.includes("COLE_AQUI")||k.includes("COLE_AQUI"))return "Erro 3: o config.js ainda tem o texto COLE_AQUI. Troque pela URL e pela chave e salve no GitHub.";
+  if(!/^https:\/\/.+\.supabase\.co/.test(u))return "Erro 4: a URL no config.js está errada. Deve ser parecida com https://abcdefg.supabase.co";
+  if(k.length<20)return "Erro 5: a chave no config.js está vazia ou cortada.";
+  return "Configuração inválida.";}
 $("#login-form").onsubmit=async e=>{e.preventDefault();
   const f=e.target,msg=$("#login-msg"),btn=f.querySelector("button");msg.textContent="";
-  if(!cfgOk){msg.textContent="Configuração incompleta: confira o config.js (URL e chave do Supabase).";return}
+  if(!cfgOk){msg.textContent=diagConfig();return}
   btn.disabled=true;btn.textContent="Entrando…";
   try{
     const {data:r,error}=await sb.auth.signInWithPassword({email:f.email.value.trim(),password:f.senha.value});
