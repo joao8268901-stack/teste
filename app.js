@@ -201,4 +201,14 @@ async function purge(){if(!isAdmin)return;const n=data.filter(b=>b.status==="can
   if(!n)return toast("Não há agendamentos cancelados.");if(!confirm(`Excluir definitivamente ${n} agendamento(s) cancelado(s)?`))return;
   const {error}=await sb.from("bookings").delete().eq("status","cancelado");error?toast(error.message,1):toast("Cancelados excluídos.");load()}
 
+// Apaga TODOS os agendamentos (só administrador): estatísticas, agenda e histórico voltam ao zero
+async function clearAll(){if(!isAdmin)return;
+  if(!data.length)return toast("Não há agendamentos para limpar.");
+  const r=prompt(`Isso apagará TODOS os ${data.length} agendamentos e zerará as estatísticas. Não pode ser desfeito.\n\nDigite LIMPAR para confirmar:`);
+  if((r||"").trim().toUpperCase()!=="LIMPAR")return toast("Cancelado. Nada foi apagado.");
+  const {data:del,error}=await sb.from("bookings").delete().not("id","is",null).select("id");
+  if(error)return toast("Erro: "+error.message,1);
+  if(!del.length)return toast("Nada foi apagado: confirme que sua conta é administradora.",1);
+  editId=null;sel.clear();toast(`${del.length} agendamento(s) apagado(s). Sistema limpo.`);await load()}
+
 init();
