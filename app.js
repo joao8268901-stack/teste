@@ -54,7 +54,7 @@ async function init(){
   sb.channel("bk").on("postgres_changes",{event:"*",schema:"public",table:"bookings"},load).subscribe();
   sb.auth.onAuthStateChange((_e,ss)=>{setTimeout(async()=>{if((ss&&ss.user?ss.user.id:null)!==(user?user.id:null)){await setUser(ss?ss.user:null);render()}},0)})}
 async function load(){const {data:d,error}=await sb.from("bookings").select("*").order("date").order("start_time");
-  if(error)return toast(error.code==="42501"?"Sem permissão de leitura. Execute o arquivo supabase-atualizacao.sql no Supabase.":"Erro ao carregar: "+error.message,1);data=d;render()}
+  if(error)return toast(error.code==="42501"?"Sem permissão de leitura. Execute o arquivo supabase-completo.sql no Supabase.":"Erro ao carregar: "+error.message,1);data=d;render()}
 
 /* ---------- Navegação ---------- */
 function show(v){current=v;document.body.classList.remove("menu");
@@ -127,7 +127,7 @@ $("#form").onsubmit=async e=>{e.preventDefault();const f=e.target,d=f.date.value
   if(editId){({error}=await sb.from("bookings").update(rows[0]).eq("id",editId));if(!error&&rows.length>1)({error}=await sb.from("bookings").insert(rows.slice(1)))}
   else{({error}=await sb.from("bookings").insert(rows))}
   btn.disabled=false;
-  if(error)return toast(error.code==="23P01"?"Conflito: já existe reserva nesse horário.":error.code==="42501"?"Sem permissão. Execute o arquivo supabase-atualizacao.sql no Supabase.":"Erro: "+error.message,1);
+  if(error)return toast(error.code==="23P01"?"Conflito: já existe reserva nesse horário.":error.code==="42501"?"Sem permissão. Execute o arquivo supabase-completo.sql no Supabase.":"Erro: "+error.message,1);
   toast(editId?"Agendamento atualizado.":"Agendamento salvo.");resetForm();await load();show("agenda")};
 function edit(id){if(!isAdmin)return;const b=data.find(x=>x.id===id),f=$("#form");if(!b)return;editId=id;sel.clear();
   f.teacher.value=b.teacher;f.class_name.value=b.class_name;f.date.value=b.date;f.subject.value=b.subject;
