@@ -144,8 +144,11 @@ $("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 /* ---------- Agenda (dia/semana/mês) + gerenciamento ---------- */
 $$(".seg button").forEach(b=>b.onclick=()=>{ag.mode=b.dataset.m;agenda()});
 function agNav(n){const d=ag.d;ag.mode==="dia"?d.setDate(d.getDate()+n):ag.mode==="semana"?d.setDate(d.getDate()+7*n):d.setMonth(d.getMonth()+n,1);agenda()}
-function dayBlock(s){const l=active().filter(b=>b.date===s),fw=freeSlots(s);
-  return `<div class="day-h">${pd(s).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</div>`+items(l)+(fw.length?fw.map(i=>`<span class="free">livre ${SLOTS[i][0]}–${SLOTS[i][1]}</span>`).join(""):"")}
+function dayBlock(s){const l=active().filter(b=>b.date===s);
+  const out=l.filter(b=>!SLOTS.some(t=>mins(b.start_time)<mins(t[1])&&mins(b.end_time)>mins(t[0])));
+  return `<div class="day-h">${pd(s).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</div><div class="table-wrap"><table class="agt"><tbody>`+
+  SLOTS.map((t,i)=>{const o=slotBusy(s,i);return `<tr><td><b>${i+1}ª aula</b></td><td>${t[0]} às ${t[1]}</td><td>${o?`<b>${esc(o.teacher)}</b> · ${esc(o.class_name)} · ${esc(o.subject)}`:`<span class="free">Livre</span>`}</td></tr>`}).join("")+
+  `</tbody></table></div>`+(out.length?items(out):"")}
 function agenda(){const {mode,d}=ag;$$(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));let t,h;
   if(mode==="dia"){t=d.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});h=dayBlock(iso(d))}
   else if(mode==="semana"){const s=new Date(d);s.setDate(d.getDate()-((d.getDay()+6)%7));const ds=[...Array(6)].map((_,i)=>{const x=new Date(s);x.setDate(s.getDate()+i);return iso(x)});
