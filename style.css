@@ -65,3 +65,5 @@ tr:hover td{background:#f8fbff}
 /* dia de hoje: fundo verde e número branco (precisa vencer .cal div.d e .cal button) */
 .cal div.d.now,.cal button.now{background:#22b573;border-color:#22b573;color:#fff;font-weight:700}
 .cal div.d.now small,.cal button.now small{color:#fff}
+.taken{background:#fde8e8;color:var(--red);border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;display:inline-block}.meta{color:var(--muted);font-size:13px;margin-left:6px}
+.slot:disabled small{font-weight:700}
