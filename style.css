@@ -41,7 +41,7 @@ tr:hover td{background:#f8fbff}
 .day-h{font-weight:700;color:var(--navy);margin:14px 0 4px;text-transform:capitalize}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .h{font-size:12px;color:var(--muted);font-weight:600}
 .cal button,.cal div.d{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:44px;font:inherit;padding:4px}
-.cal button{cursor:pointer}.cal button:hover{border-color:var(--blue)}.cal .now{background:var(--navy);color:#fff}.cal .has{box-shadow:inset 0 -3px 0 var(--green)}.cal small{display:block;color:var(--green);font-weight:700;font-size:11px}.cal .now small{color:#3ddc97}
+.cal button{cursor:pointer}.cal button:hover{border-color:var(--blue)}.cal .has{box-shadow:inset 0 -3px 0 var(--green)}.cal small{display:block;color:var(--green);font-weight:700;font-size:11px}
 .chart{position:relative;height:300px}
 .modal-box{background:#fff;border-radius:14px;padding:24px;max-width:480px;width:100%;position:relative;animation:pop .2s}
 #modal{position:fixed;inset:0;background:rgba(10,59,44,.55);display:grid;place-items:center;padding:16px;z-index:50}
@@ -62,3 +62,6 @@ tr:hover td{background:#f8fbff}
 .slot.on{background:var(--blue);border-color:var(--blue);color:#fff}.slot.on b{color:#fff}
 .slot:disabled{background:#eef2f0;color:var(--muted);cursor:not-allowed}.slot small{color:var(--red)}
 .agt{min-width:0}.agt td:first-child{white-space:nowrap}.agt td:nth-child(2){white-space:nowrap;color:var(--muted)}
+/* dia de hoje: fundo verde e número branco (precisa vencer .cal div.d e .cal button) */
+.cal div.d.now,.cal button.now{background:#22b573;border-color:#22b573;color:#fff;font-weight:700}
+.cal div.d.now small,.cal button.now small{color:#fff}
