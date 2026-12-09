@@ -10,20 +10,7 @@
 <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
-<!-- LOGIN -->
-<div id="login">
-  <form id="login-form" class="login-box">
-    <i data-lucide="monitor-check"></i>
-    <h1>Sistema de Agendamento</h1>
-    <p>Escola Emília Cabral · Sala de Informática</p>
-    <input name="email" type="email" placeholder="E-mail" required autocomplete="username">
-    <input name="senha" type="password" placeholder="Senha" required autocomplete="current-password">
-    <button class="btn" type="submit">Entrar</button>
-    <small id="login-msg"></small>
-  </form>
-</div>
-
-<div id="app" hidden>
+<div id="app">
   <aside id="side">
     <div class="brand"><i data-lucide="monitor-check"></i><span>Escola Emília Cabral<small>Sala de Informática</small></span></div>
     <nav>
@@ -63,12 +50,9 @@
             <label>Turma<select name="class_name" required id="class-select"></select></label>
             <label>Data<input name="date" type="date" required></label>
             <label>Disciplina<input name="subject" required></label>
-            <label>Horário de início<input name="start" type="time" required></label>
-            <label>Horário de término<input name="end" type="time" required></label>
-            <label>Quantidade de aulas<input name="lessons" type="number" min="1" max="12" value="1" required></label>
-            <label>Finalidade da utilização<input name="purpose" required></label>
           </div>
-          <label>Observações adicionais<textarea name="notes" rows="3"></textarea></label>
+          <div class="lbl">Horários (escolha uma ou mais aulas)</div>
+          <div id="slots" class="slots"></div>
           <div class="row"><button class="btn" type="submit">Salvar agendamento</button><button class="btn ghost" type="button" onclick="resetForm()">Limpar</button></div>
         </form>
         <div class="panel"><h3>Disponibilidade na data</h3><div id="avail"><p class="empty">Escolha uma data para ver horários reservados e livres.</p></div></div>
@@ -104,8 +88,22 @@
     </section>
 
     <section id="v-settings">
-      <div class="panel"><h3>Conta</h3><p id="who"></p>
-        <div class="row"><button class="btn ghost" onclick="exportCSV()"><i data-lucide="download"></i>Exportar agendamentos (CSV)</button><button class="btn danger" onclick="logout()"><i data-lucide="log-out"></i>Sair</button></div></div>
+      <div class="panel" id="set-login">
+        <h3>Acesso às configurações</h3>
+        <p class="empty">Entre com sua conta para ver as configurações. Somente o administrador pode alterá-las.</p>
+        <form id="login-form" class="lg">
+          <input name="email" type="email" placeholder="E-mail" required autocomplete="username">
+          <input name="senha" type="password" placeholder="Senha" required autocomplete="current-password">
+          <button class="btn" type="submit">Entrar</button><small id="login-msg"></small>
+        </form>
+      </div>
+      <div id="set-body" hidden>
+        <div class="panel"><h3>Conta</h3><p id="who"></p><div class="row"><button class="btn danger" onclick="logout()"><i data-lucide="log-out"></i>Sair</button></div></div>
+        <div class="panel"><h3>Horários das aulas</h3><div id="timetable"></div></div>
+        <div class="panel"><h3>Ferramentas</h3><p id="adm-note" class="empty">Somente o administrador pode alterar as configurações.</p>
+          <div class="row"><button class="btn ghost" onclick="exportCSV()"><i data-lucide="download"></i>Exportar agendamentos (CSV)</button>
+          <button class="btn danger adm" onclick="purge()"><i data-lucide="trash-2"></i>Excluir agendamentos cancelados</button></div></div>
+      </div>
     </section>
 
     <!-- Lista geral com filtros (aparece no Dashboard abaixo e é a tabela de gerenciamento) -->
