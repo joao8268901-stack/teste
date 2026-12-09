@@ -66,7 +66,9 @@ function render(){({dashboard,new:availability,agenda:()=>{agenda();manage()},te
   $("#teacher-list").innerHTML=[...new Set(data.map(b=>b.teacher))].map(t=>`<option value="${esc(t)}">`).join("");icons()}
 
 /* ---------- Relógio ---------- */
-setInterval(()=>{const n=new Date();$("#clock").textContent=n.toLocaleTimeString("pt-BR");
+let lastDay=iso(new Date());
+setInterval(()=>{const n=new Date();if(iso(n)!==lastDay){lastDay=iso(n);render()} // vira o dia: atualiza o "hoje" sozinho
+  $("#clock").textContent=n.toLocaleTimeString("pt-BR");
   $("#today").textContent=n.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})},1000);
 
 /* ---------- Componentes ---------- */
