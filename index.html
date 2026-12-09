@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sistema de Agendamento – Escola Emília Cabral</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
@@ -46,7 +46,7 @@
         <form id="form" class="panel">
           <h3 id="form-title">Novo agendamento</h3>
           <div class="fields">
-            <label>Professor responsável<input name="teacher" list="teacher-list" required minlength="2"><datalist id="teacher-list"></datalist></label>
+            <label>Professor<input name="teacher" list="teacher-list" required minlength="2"><datalist id="teacher-list"></datalist></label>
             <label>Turma<select name="class_name" required id="class-select"></select></label>
             <label>Data<input name="date" type="date" required></label>
             <label>Disciplina<input name="subject" required></label>
@@ -121,7 +121,7 @@
 
 <div id="modal" hidden><div class="modal-box"><button class="icon close" onclick="closeModal()"><i data-lucide="x"></i></button><div id="modal-body"></div></div></div>
 <div id="toast"></div>
-<script src="config.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
