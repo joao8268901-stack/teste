@@ -108,7 +108,7 @@ function renderSlots(){const d=$("#form").date.value,box=$("#slots");
   if(!d){box.innerHTML=`<p class="empty">Escolha a data para ver os horários.</p>`;return}
   sel.forEach(i=>{if(slotBusy(d,i,editId))sel.delete(i)});
   box.innerHTML=SLOTS.map((s,i)=>{const o=slotBusy(d,i,editId);
-    return `<button type="button" class="slot${sel.has(i)?" on":""}" ${o?"disabled":""} onclick="pick(${i})"><b>${i+1}ª aula</b>${s[0]} às ${s[1]}${o?`<small>Ocupado · ${esc(o.teacher)}</small>`:""}</button>`}).join("")}
+    return `<button type="button" class="slot${sel.has(i)?" on":""}" ${o?"disabled":""} onclick="pick(${i})"><b>${i+1}ª aula</b>${s[0]} às ${s[1]}${o?`<small>${esc(o.teacher)}</small>`:""}</button>`}).join("")}
 function pick(i){sel.has(i)?sel.delete(i):sel.add(i);renderSlots()}
 function availability(){renderSlots();const d=$("#form").date.value,box=$("#avail");
   if(!d){box.innerHTML=`<p class="empty">Escolha uma data para ver horários reservados e livres.</p>`;return}
@@ -149,7 +149,7 @@ function agNav(n){const d=ag.d;ag.mode==="dia"?d.setDate(d.getDate()+n):ag.mode=
 function dayBlock(s){const l=active().filter(b=>b.date===s);
   const out=l.filter(b=>!SLOTS.some(t=>mins(b.start_time)<mins(t[1])&&mins(b.end_time)>mins(t[0])));
   return `<div class="day-h">${pd(s).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</div><div class="table-wrap"><table class="agt"><tbody>`+
-  SLOTS.map((t,i)=>{const o=slotBusy(s,i);return `<tr><td><b>${i+1}ª aula</b></td><td>${t[0]} às ${t[1]}</td><td>${o?`<b>${esc(o.teacher)}</b> · ${esc(o.class_name)} · ${esc(o.subject)}`:`<span class="free">Livre</span>`}</td></tr>`}).join("")+
+  SLOTS.map((t,i)=>{const o=slotBusy(s,i);return `<tr><td><b>${i+1}ª aula</b></td><td>${t[0]} às ${t[1]}</td><td>${o?`<span class="taken">${esc(o.teacher)}</span> <span class="meta">${esc(o.class_name)} · ${esc(o.subject)}</span>`:`<span class="free">Livre</span>`}</td></tr>`}).join("")+
   `</tbody></table></div>`+(out.length?items(out):"")}
 function agenda(){const {mode,d}=ag;$$(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));let t,h;
   if(mode==="dia"){t=d.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});h=dayBlock(iso(d))}
